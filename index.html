@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espacio Riviera del Lago</title>
+<meta name="description" content="Espacio Riviera del Lago: fotos, contacto y ubicación.">
+<meta name="theme-color" content="#1f5f4a">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --verde:#25d366;
+    --verde-osc:#128c4a;
+    --azul:#1d4e6e;
+    --fondo:#f4f7f5;
+    --texto:#1c2a26;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--fondo);
+    color:var(--texto);
+    line-height:1.4;
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+  }
+
+  header{
+    background:linear-gradient(135deg,#1f5f4a,#1d4e6e);
+    color:#fff;
+    text-align:center;
+    padding:12px 12px;
+  }
+  header h1{font-size:1.4rem;line-height:1.2;font-weight:800}
+
+  main{
+    flex:1;
+    width:100%;
+    max-width:520px;
+    margin:0 auto;
+    padding:10px 12px 14px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+
+  /* Galería: las 6 fotos a la vista */
+  .galeria{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:6px;
+  }
+  .galeria button{
+    border:0;padding:0;background:#dfe7e3;
+    border-radius:10px;overflow:hidden;cursor:pointer;
+    aspect-ratio:1/1;display:block;width:100%;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .galeria img{
+    width:100%;height:100%;object-fit:cover;display:block;
+  }
+
+  /* Botones */
+  .botones{display:grid;gap:8px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    padding:13px 14px;border-radius:12px;
+    font-size:1rem;font-weight:700;text-decoration:none;
+    -webkit-tap-highlight-color:transparent;
+    box-shadow:0 2px 6px rgba(0,0,0,.15);
+  }
+  .btn svg{width:22px;height:22px;flex:none;fill:currentColor}
+  .btn-wsp{background:var(--verde);color:#fff;font-size:1.1rem;padding:15px 14px}
+  .btn-wsp:active{background:var(--verde-osc)}
+  .btn-tel{background:#fff;color:var(--azul);border:2px solid var(--azul)}
+  .btn-tel:active{background:#e8f0f5}
+
+  /* Mapa */
+  .ubicacion{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .ubicacion h2{font-size:1rem;color:var(--azul)}
+  .mapa{
+    width:100%;
+    height:240px;
+    border-radius:12px;
+    overflow:hidden;
+    background:#dfe7e3;
+    line-height:0;
+  }
+  .mapa iframe{
+    width:100%;
+    height:240px;
+    border:0;
+    display:block;
+  }
+
+  /* Visor de fotos */
+  .visor{
+    position:fixed;inset:0;background:rgba(0,0,0,.94);
+    display:none;align-items:center;justify-content:center;
+    z-index:100;touch-action:pan-y;
+  }
+  .visor.abierto{display:flex}
+  .visor img{
+    max-width:100%;max-height:100%;object-fit:contain;
+    user-select:none;-webkit-user-select:none;
+  }
+  .visor button{
+    position:absolute;border:0;background:rgba(255,255,255,.18);
+    color:#fff;width:48px;height:48px;border-radius:50%;
+    font-size:1.6rem;line-height:1;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .visor .cerrar{top:14px;right:14px}
+  .visor .ant{left:10px;top:50%;transform:translateY(-50%)}
+  .visor .sig{right:10px;top:50%;transform:translateY(-50%)}
+  .visor .contador{
+    position:absolute;bottom:16px;left:0;right:0;text-align:center;
+    color:#fff;font-size:.9rem;opacity:.85;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Espacio Riviera del Lago</h1>
+</header>
+
+<main>
+
+  <div class="galeria" id="galeria">
+    <button type="button" aria-label="Ampliar foto 1"><img src="foto1.png" alt="Campo con vista al lago y las montañas" loading="lazy"></button>
+    <button type="button" aria-label="Ampliar foto 2"><img src="foto2.png" alt="Mesas de picnic con quitasoles entre los árboles" loading="lazy"></button>
+    <button type="button" aria-label="Ampliar foto 3"><img src="foto3.png" alt="Montañas nevadas y el lago" loading="lazy"></button>
+    <button type="button" aria-label="Ampliar foto 4"><img src="foto4.png" alt="Volcán nevado con banderines en el terreno" loading="lazy"></button>
+    <button type="button" aria-label="Ampliar foto 5"><img src="foto5.png" alt="Quincho de madera entre los árboles" loading="lazy"></button>
+    <button type="button" aria-label="Ampliar foto 6"><img src="foto6.png" alt="Terraza de madera con mesa y sillones" loading="lazy"></button>
+  </div>
+
+  <div class="botones">
+    <a class="btn btn-wsp" href="https://wa.me/56979432586?text=Hola%2C%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Espacio%20Riviera%20del%20Lago" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.200 1.600 6L0 24l6.200-1.600A12 12 0 0 0 12 24c6.600 0 12-5.400 12-12 0-3.200-1.200-6.200-3.500-8.500zM12 21.900c-1.800 0-3.600-.5-5.100-1.400l-.4-.2-3.700 1 1-3.600-.2-.4A9.900 9.900 0 0 1 2.100 12C2.100 6.500 6.500 2.100 12 2.100c2.600 0 5.100 1 7 2.900a9.800 9.800 0 0 1 2.900 7c0 5.500-4.400 9.900-9.900 9.900zm5.400-7.400c-.3-.1-1.800-.9-2-1-.3-.1-.5-.1-.7.100-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.1-1.300-.5-2.400-1.500-.9-.8-1.500-1.800-1.700-2.100-.2-.3 0-.5.100-.6l.5-.5c.1-.2.200-.3.300-.5.100-.2 0-.4 0-.5-.1-.1-.7-1.600-.9-2.200-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1 1-1 2.500s1.100 2.900 1.200 3.100c.1.200 2.100 3.200 5.100 4.500.7.300 1.300.5 1.700.6.700.2 1.400.2 1.900.1.600-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400-.1-.1-.3-.2-.6-.3z"/></svg>
+      Escribir por WhatsApp
+    </a>
+    <a class="btn btn-tel" href="tel:+56979432586">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.600 10.800a15.100 15.100 0 0 0 6.600 6.600l2.200-2.200c.3-.3.700-.4 1-.2 1.100.4 2.300.6 3.600.6.600 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.300 0 .7-.2 1l-2.300 2.200z"/></svg>
+      Llamar ahora: +56 9 7943 2586
+    </a>
+  </div>
+
+  <div class="ubicacion">
+    <h2>Ubicación</h2>
+    <div class="mapa">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d715.7084412580025!2d-72.56922132259531!3d-41.43121089369326!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9619cf002df496e5%3A0xce45017cf1e93d5c!2sEspacio%20Riviera%20del%20Lago!5e1!3m2!1ses-419!2scl!4v1796171515182!5m2!1ses-419!2scl" title="Mapa de Espacio Riviera del Lago" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+  </div>
+
+</main>
+
+<!-- Visor de fotos a pantalla completa -->
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Visor de fotos">
+  <button type="button" class="cerrar" id="cerrar" aria-label="Cerrar">&times;</button>
+  <button type="button" class="ant" id="ant" aria-label="Foto anterior">&#8249;</button>
+  <img id="visor-img" src="" alt="">
+  <button type="button" class="sig" id="sig" aria-label="Foto siguiente">&#8250;</button>
+  <div class="contador" id="contador"></div>
+</div>
+
+<script>
+(function(){
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('#galeria img'));
+  var visor = document.getElementById('visor');
+  var vImg = document.getElementById('visor-img');
+  var contador = document.getElementById('contador');
+  var actual = 0;
+
+  function mostrar(i){
+    actual = (i + imgs.length) % imgs.length;
+    vImg.src = imgs[actual].src;
+    vImg.alt = imgs[actual].alt;
+    contador.textContent = (actual + 1) + ' / ' + imgs.length;
+  }
+  function abrir(i){
+    mostrar(i);
+    visor.classList.add('abierto');
+    document.body.style.overflow = 'hidden';
+  }
+  function cerrar(){
+    visor.classList.remove('abierto');
+    document.body.style.overflow = '';
+  }
+
+  imgs.forEach(function(img, i){
+    img.parentNode.addEventListener('click', function(){ abrir(i); });
+  });
+
+  document.getElementById('cerrar').addEventListener('click', cerrar);
+  document.getElement
